@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quickstep.trinitybuildmart.com/sitemap.xml

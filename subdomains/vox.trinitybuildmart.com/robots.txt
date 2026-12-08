@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vox.trinitybuildmart.com/sitemap.xml

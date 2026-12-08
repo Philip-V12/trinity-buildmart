@@ -1,0 +1,11 @@
+# The main website lives in the main-site/ folder, so publish that folder
+# as the site root. (Each folder in subdomains/ is deployed as its own site.)
+[build]
+  publish = "main-site"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
