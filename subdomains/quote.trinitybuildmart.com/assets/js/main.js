@@ -1,259 +1,252 @@
-/* Trinity Build Mart — Architectural Motion & Interactive Controls */
+/* Trinity Build Mart — Production Motion & Interactivity */
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Sticky Header Scroll State
-  const header = document.querySelector('.site-header');
-  if (header) {
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 20);
-    }, { passive: true });
-  }
+  const navbar = document.getElementById('navbar');
+  const isHomeHero = Boolean(document.getElementById('hero-section'));
 
-  // 2. Mobile Navigation Toggle
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navLinks = document.querySelector('.nav-links');
+  function updateNavbar() {
+    if (!navbar) return;
+    if (!isHomeHero || window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  }
+  updateNavbar();
+
+  window.addEventListener('scroll', () => {
+    updateNavbar();
+    const parallax = document.getElementById('hero-parallax');
+    if (parallax && window.scrollY < window.innerHeight) {
+      parallax.style.transform = 'translateY(' + (window.scrollY * 0.16) + 'px)';
+    }
+  }, { passive: true });
+
+  // Mobile Menu & Solutions Dropdown
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
   if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-      const expanded = navLinks.classList.contains('open');
-      menuToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  }
+
+  const solTrigger = document.getElementById('solutions-trigger');
+  const solDropdown = document.getElementById('solutions-dropdown');
+  if (solTrigger && solDropdown) {
+    solTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = solDropdown.classList.toggle('open');
+      solTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if (!solDropdown.contains(e.target)) {
+        solDropdown.classList.remove('open');
+        solTrigger.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
-  // 3. Scroll Reveal Observer
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && reveals.length) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach((el) => observer.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('visible'));
-  }
+  // Hero Material Switcher
+  const HERO_META = [
+    { brand: 'No. 1 Official VOX Reseller in Kerala', title: 'VOX SPC Flooring, Wall Panels & Ceilings', tags: ['100% Waterproof', 'Termite-Proof', 'European Polymer'], href: 'vox-kerala.html', img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80', desc: 'Genuine European VOX SPC rigid-core flooring, Linerio acoustic slats, Kerradeco walls, and Infratop soffits backed by official warranty.', matName: 'VOX SPC & Ceilings' },
+    { brand: 'Belgian Engineering • Quick-Step', title: 'Quick-Step Laminate Flooring', tags: ['HydroSeal', '10x Scratch Guard', 'Uniclic Lock'], href: 'quick-step-laminate.html', img: 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1000&q=80', desc: 'Capture Brushed Oak Natural (SIG4763) and Impressive Design Herringbone with watertight HydroSeal joints and 10x Scratch Guard.', matName: 'Quick-Step Laminate' },
+    { brand: 'Both Natural Wood & WPC Available', title: 'Natural Wood & WPC Decking', tags: ['Kiln-Dried Wood', 'Co-Extruded WPC', 'UV-Protected'], href: 'decking.html', img: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1000&q=80', desc: 'Seasoned Natural Wood Decking and co-extruded WPC Decking engineered for Kerala monsoons, pool decks, villas, and resorts.', matName: 'Natural Wood Decking' },
+    { brand: 'Precision Safety Glazing • Saint-Gobain', title: 'Glass Partitions, Cubicles & Railings', tags: ['Toughened Glass', 'Acoustic Control', 'SS 316 Hardware'], href: 'glass-solutions.html', img: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=80', desc: 'Toughened acoustic office partitions, frameless shower cubicles, and SS 316 marine-grade balcony & staircase hand railings.', matName: 'Saint-Gobain Glass' }
+  ];
 
-  // 4. Animated Hero Stage (Homepage)
-  const heroStage = document.querySelector('[data-hero-stage]');
-  if (heroStage) {
-    const slides = heroStage.querySelectorAll('.hero-slide');
-    const tabs = heroStage.querySelectorAll('.hero-tab-btn');
-    const prevBtn = heroStage.querySelector('[data-hero-prev]');
-    const nextBtn = heroStage.querySelector('[data-hero-next]');
-    const specLabel = heroStage.querySelector('[data-spec-label]');
-    const specTitle = heroStage.querySelector('[data-spec-title]');
-    const specPills = heroStage.querySelector('[data-spec-pills]');
-    const specLink = heroStage.querySelector('[data-spec-link]');
-
-    const slideMeta = [
-      {
-        label: 'No. 1 Official VOX Reseller in Kerala',
-        title: 'VOX Architectural Wall Panels & Ceilings',
-        pills: ['European Polymer Tech', '100% Moisture Resistant', 'Zero Termite Risk'],
-        href: 'vox-kerala.html'
-      },
-      {
-        label: 'Official Quick-Step Partner',
-        title: 'Quick-Step Belgian Laminate Flooring',
-        pills: ['HydroSeal Water-Resistant', 'Scratch Guard 10x', 'Uniclic Lock System'],
-        href: 'quick-step-laminate.html'
-      },
-      {
-        label: 'Outdoor Architectural Surfaces',
-        title: 'Natural Wood & WPC Decking',
-        pills: ['Natural Hardwood & WPC', 'UV & Monsoon Ready', 'Anti-Slip Profile'],
-        href: 'decking.html'
-      },
-      {
-        label: 'Precision Interior & Facade Glazing',
-        title: 'Architectural Glass Solutions',
-        pills: ['Toughened Safety Glass', 'Acoustic Partitions', 'Custom Hardware'],
-        href: 'glass-solutions.html'
-      }
-    ];
-
-    let current = 0;
-    let timer = null;
-
-    const activateSlide = (index) => {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('active', i === current));
-      tabs.forEach((t, i) => {
+  const heroTabs = document.querySelectorAll('.hero-tab');
+  if (heroTabs.length) {
+    let currentSlide = 0;
+    let heroTimer = null;
+    function setHeroSlide(idx) {
+      currentSlide = (idx + HERO_META.length) % HERO_META.length;
+      heroTabs.forEach((t, i) => {
         t.classList.remove('active');
-        void t.offsetWidth; // reset progress bar animation
-        if (i === current) t.classList.add('active');
+        void t.offsetWidth;
+        if (i === currentSlide) t.classList.add('active');
       });
-      const meta = slideMeta[current];
-      if (meta && specLabel && specTitle && specPills && specLink) {
-        specLabel.textContent = meta.label;
-        specTitle.textContent = meta.title;
-        specPills.innerHTML = meta.pills.map((p) => `<span>${p}</span>`).join('');
-        specLink.setAttribute('href', meta.href);
-      }
-    };
-
-    const startAuto = () => {
-      clearInterval(timer);
-      timer = setInterval(() => activateSlide(current + 1), 6000);
-    };
-
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => {
-        activateSlide(idx);
-        startAuto();
-      });
+      const m = HERO_META[currentSlide];
+      document.getElementById('spec-brand').textContent = m.brand;
+      document.getElementById('spec-title').textContent = m.title;
+      document.getElementById('spec-tags').innerHTML = m.tags.map((t) => '<span>' + t + '</span>').join('');
+      const btn = document.getElementById('spec-btn');
+      if (btn) btn.setAttribute('href', m.href);
+    }
+    function startAuto() { clearInterval(heroTimer); heroTimer = setInterval(() => setHeroSlide(currentSlide + 1), 6000); }
+    heroTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => { setHeroSlide(idx); startAuto(); });
+      tab.addEventListener('mouseenter', () => { setHeroSlide(idx); clearInterval(heroTimer); });
     });
-
-    if (prevBtn) prevBtn.addEventListener('click', () => { activateSlide(current - 1); startAuto(); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { activateSlide(current + 1); startAuto(); });
-
-    heroStage.addEventListener('mouseenter', () => clearInterval(timer));
-    heroStage.addEventListener('mouseleave', startAuto);
-
-    activateSlide(0);
+    const heroSection = document.getElementById('hero-section');
+    if (heroSection) {
+      heroSection.addEventListener('mouseenter', () => clearInterval(heroTimer));
+      heroSection.addEventListener('mouseleave', startAuto);
+    }
     startAuto();
   }
 
-  // 5. Interactive 10-Year Ownership & Maintenance Timeline (Branded vs Cheap Imports)
-  const timelineBtns = document.querySelectorAll('[data-timeline-year]');
-  const timelineGoodTitle = document.querySelector('[data-tl-good-title]');
-  const timelineGoodText = document.querySelector('[data-tl-good-text]');
-  const timelineBadTitle = document.querySelector('[data-tl-bad-title]');
-  const timelineBadText = document.querySelector('[data-tl-bad-text]');
+  // Slide-Over Quick Spec Drawer
+  let activeDrawerDeck = 'wood';
+  const drawerAreaInput = document.getElementById('drawer-area');
+  if (drawerAreaInput) {
+    drawerAreaInput.addEventListener('input', () => {
+      document.getElementById('drawer-area-val').textContent = Number(drawerAreaInput.value).toLocaleString() + ' sq.ft.';
+    });
+  }
 
-  const timelineData = {
-    '1': {
-      goodTitle: 'Year 1 — Precision Fit & Zero VOC',
-      goodText: 'Authentic Quick-Step, VOX, and branded decking lock tightly with factory-calibrated joints, delivering crisp aesthetics across homes, offices, and hotels.',
-      badTitle: 'Year 1 — Looks Similar on Day One',
-      badText: 'Cheap non-branded and Chinese imports often mimic surface patterns initially, hiding low-density cores, thin wear layers, and weak locking tongues.'
-    },
-    '2-3': {
-      goodTitle: 'Year 2–3 — Unaffected by Kerala Monsoons',
-      goodText: 'HydroSeal joints, UV-stabilized surfaces, and branded cores resist humidity swelling, color fading, and daily commercial foot traffic with zero repair cost.',
-      badTitle: 'Year 2–3 — Failures & Rising Maintenance Costs',
-      badText: 'Cheap non-branded products start showing edge swelling, delamination, warping, and fading after 2–3 years—triggering costly repairs, downtime, and repeated service bills.'
-    },
-    '5': {
-      goodTitle: 'Year 5 — Still Under Manufacturer Warranty',
-      goodText: 'Surfaces retain original sheen and structural stability. Routine dry/damp cleaning is all that is needed—protecting hotel, office, and residential budgets.',
-      badTitle: 'Year 5 — Partial or Full Replacement Required',
-      badText: 'Discontinued cheap batches cannot be color-matched. Property owners end up ripping out entire rooms or decks, spending 2x–3x the original budget.'
-    },
-    '10': {
-      goodTitle: 'Year 10+ — Lowest Total Cost of Ownership',
-      goodText: 'Reputed branded materials outlast a decade of heavy use, preserving property value and delivering dramatically lower lifetime cost per sq.ft.',
-      badTitle: 'Year 10+ — Multiple Replacement Cycles',
-      badText: 'By Year 10, cheap imports typically require 2 to 3 full replacement cycles plus labor, waste disposal, and operational disruption.'
-    }
+  window.openSpecDrawer = function(idx) {
+    const m = HERO_META[idx];
+    const drawer = document.getElementById('spec-drawer');
+    if (!m || !drawer) return;
+    document.getElementById('drawer-brand').textContent = m.brand;
+    document.getElementById('drawer-title').textContent = m.title;
+    document.getElementById('drawer-img').src = m.img;
+    document.getElementById('drawer-desc').textContent = m.desc;
+    document.getElementById('drawer-decking-switch').style.display = idx === 2 ? 'block' : 'none';
+    document.getElementById('drawer-page-btn').setAttribute('href', m.href);
+    document.getElementById('drawer-quote-btn').onclick = () => {
+      const chosenMat = (idx === 2 && activeDrawerDeck === 'wpc') ? 'WPC Decking' : m.matName;
+      selectedMats.clear();
+      selectedMats.add(chosenMat);
+      document.querySelectorAll('#hub-pills .q-pill').forEach((p) => {
+        p.classList.toggle('selected', p.getAttribute('data-mat') === chosenMat);
+      });
+      if (sqftInput && drawerAreaInput) {
+        sqftInput.value = drawerAreaInput.value;
+        sqftVal.textContent = Number(sqftInput.value).toLocaleString() + ' sq.ft.';
+      }
+      window.closeSpecDrawer();
+      const hub = document.getElementById('quote-hub-section');
+      if (hub) hub.scrollIntoView({ behavior: 'smooth' });
+    };
+    document.getElementById('drawer-backdrop').classList.add('open');
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
   };
 
-  timelineBtns.forEach((btn) => {
+  window.closeSpecDrawer = function() {
+    const bd = document.getElementById('drawer-backdrop');
+    const dr = document.getElementById('spec-drawer');
+    if (bd) bd.classList.remove('open');
+    if (dr) { dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); }
+  };
+
+  window.switchDrawerDeck = function(type) {
+    activeDrawerDeck = type;
+    document.getElementById('dr-wood-btn').classList.toggle('active', type === 'wood');
+    document.getElementById('dr-wpc-btn').classList.toggle('active', type === 'wpc');
+    document.getElementById('dr-deck-note').textContent = type === 'wood'
+      ? 'Kiln-dried hardwood delivering rich organic warmth and 15–25+ year lifespan.'
+      : 'Co-extruded, termite-proof, splinter-free WPC decking engineered for Kerala monsoons.';
+  };
+
+  // Scroll Reveals & Climate Progress
+  const revealEls = document.querySelectorAll('.reveal-up, .curtain-reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.14 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in-view'));
+  }
+
+  const climateCards = document.querySelectorAll('.climate-card');
+  const climateFill = document.getElementById('climate-progress');
+  if ('IntersectionObserver' in window && climateCards.length) {
+    const cObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const step = Number(entry.target.getAttribute('data-step'));
+          climateCards.forEach((c) => c.classList.toggle('active-feature', c === entry.target));
+          if (climateFill) climateFill.style.height = (step * 25) + '%';
+        }
+      });
+    }, { threshold: 0.55 });
+    climateCards.forEach((c) => cObs.observe(c));
+  }
+
+  // 10-Year Timeline
+  const TL_DATA = {
+    '1': ['Year 1 — Precision Fit & Certified Quality', 'VOX, Quick-Step, certified Wood/WPC decking, and Saint-Gobain glass install cleanly with factory-calibrated joints and full manufacturer warranty.', 'Year 1 — Looks Similar on Day One', 'Unbranded imports mimic surface patterns initially, hiding low-density cores, thin wear layers, and weak locking profiles.'],
+    '2-3': ['Year 2–3 — Unaffected by Kerala Monsoons', 'HydroSeal joints, waterproof VOX cores, and UV-stabilized decking resist humidity and heavy traffic with zero repair bills.', 'Year 2–3 — Failures & Soaring Maintenance', 'Cheap non-branded & Chinese imports begin warping, swelling, fading, and delaminating—triggering expensive repairs and downtime.'],
+    '5': ['Year 5 — Still Under Manufacturer Warranty', 'Routine cleaning keeps surfaces looking new across homes, offices, and hotels with predictable, minimal upkeep.', 'Year 5 — Tear-Out & Replacement Required', 'Discontinued cheap batches cannot be color-matched, forcing premature full replacement of rooms or decks.'],
+    '10': ['Year 10+ — Lowest Total Cost of Ownership', 'Reputed branded materials preserve property value and deliver the lowest cost per sq.ft. over a decade.', 'Year 10+ — 2x to 3x Total Spend', 'Multiple replacement cycles, labor, and operational disruption end up costing far more than choosing branded quality initially.']
+  };
+  document.querySelectorAll('.tl-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const yr = btn.getAttribute('data-timeline-year');
-      timelineBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      const d = timelineData[yr];
-      if (d && timelineGoodTitle) {
-        timelineGoodTitle.textContent = d.goodTitle;
-        timelineGoodText.textContent = d.goodText;
-        timelineBadTitle.textContent = d.badTitle;
-        timelineBadText.textContent = d.badText;
-      }
+      document.querySelectorAll('.tl-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = TL_DATA[btn.getAttribute('data-yr')];
+      if (!d) return;
+      document.getElementById('tl-good-title').textContent = d[0];
+      document.getElementById('tl-good-text').textContent = d[1];
+      document.getElementById('tl-bad-title').textContent = d[2];
+      document.getElementById('tl-bad-text').textContent = d[3];
     });
   });
 
-  // 6. Natural Wood vs. WPC Decking Switcher
-  const deckBtns = document.querySelectorAll('[data-deck-tab]');
-  const deckPanels = document.querySelectorAll('[data-deck-panel]');
-  deckBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-deck-tab');
-      deckBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      deckPanels.forEach((p) => {
-        p.style.display = p.getAttribute('data-deck-panel') === target ? 'grid' : 'none';
+  // Decking Page Switcher
+  document.querySelectorAll('.deck-tab[data-dt]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const val = tab.getAttribute('data-dt');
+      document.querySelectorAll('.deck-tab[data-dt]').forEach((t) => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('[data-dp]').forEach((p) => {
+        p.style.display = p.getAttribute('data-dp') === val ? 'grid' : 'none';
       });
     });
   });
 
-  // 7. FAQ Accordion
-  document.querySelectorAll('.faq-question').forEach((q) => {
+  // FAQ Accordion
+  document.querySelectorAll('.faq-q').forEach((q) => {
     q.addEventListener('click', () => {
       const item = q.closest('.faq-item');
-      const isOpen = item.classList.contains('open');
+      const open = item.classList.contains('open');
       document.querySelectorAll('.faq-item').forEach((i) => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
+      if (!open) item.classList.add('open');
     });
   });
 
-  // 8. Quote Builder (Dual Form + WhatsApp)
-  const pillOptions = document.querySelectorAll('.pill-option');
-  const productHidden = document.querySelector('#selected-products');
-  const selectedSet = new Set();
-
-  pillOptions.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const val = pill.getAttribute('data-product');
-      if (selectedSet.has(val)) {
-        selectedSet.delete(val);
-        pill.classList.remove('selected');
-      } else {
-        selectedSet.add(val);
-        pill.classList.add('selected');
-      }
-      if (productHidden) {
-        productHidden.value = Array.from(selectedSet).join(', ');
-      }
+  // Consolidated Quote Hub
+  const selectedMats = new Set();
+  document.querySelectorAll('#hub-pills .q-pill').forEach((p) => {
+    p.addEventListener('click', () => {
+      const m = p.getAttribute('data-mat');
+      if (selectedMats.has(m)) { selectedMats.delete(m); p.classList.remove('selected'); }
+      else { selectedMats.add(m); p.classList.add('selected'); }
     });
   });
 
-  const areaSlider = document.querySelector('#area-slider');
-  const areaDisplay = document.querySelector('#area-display');
-  if (areaSlider && areaDisplay) {
-    areaSlider.addEventListener('input', () => {
-      areaDisplay.textContent = `${Number(areaSlider.value).toLocaleString()} sq.ft.`;
+  const sqftInput = document.getElementById('hub-sqft');
+  const sqftVal = document.getElementById('hub-sqft-val');
+  if (sqftInput && sqftVal) {
+    sqftInput.addEventListener('input', () => {
+      sqftVal.textContent = Number(sqftInput.value).toLocaleString() + ' sq.ft.';
     });
   }
 
-  const quoteForm = document.querySelector('#trinity-quote-form');
-  const waSendBtn = document.querySelector('#send-whatsapp-quote');
+  function buildHubMessage() {
+    const mats = selectedMats.size ? Array.from(selectedMats).join(', ') : 'General Inquiry';
+    const name = (document.getElementById('hub-name')?.value || '').trim() || 'Customer';
+    const phone = (document.getElementById('hub-phone')?.value || '').trim() || 'N/A';
+    const loc = (document.getElementById('hub-loc')?.value || '').trim() || 'Kerala';
+    const type = document.getElementById('hub-type')?.value || 'Home';
+    const area = sqftInput ? (sqftInput.value + ' sq.ft.') : 'Not specified';
+    return 'Hello Trinity Build Mart,\n\nQuote Request:\n- Name: ' + name + '\n- Phone: ' + phone + '\n- Location: ' + loc + '\n- Project Type: ' + type + '\n- Materials: ' + mats + '\n- Approx. Area: ' + area;
+  }
 
-  const buildQuoteMessage = () => {
-    const name = (document.querySelector('#q-name')?.value || '').trim();
-    const phone = (document.querySelector('#q-phone')?.value || '').trim();
-    const location = (document.querySelector('#q-location')?.value || 'Ernakulam / Kerala').trim();
-    const projectType = (document.querySelector('#q-type')?.value || 'Residential').trim();
-    const products = Array.from(selectedSet).length ? Array.from(selectedSet).join(', ') : 'General Product Inquiry';
-    const area = areaSlider ? `${areaSlider.value} sq.ft.` : 'Not specified';
-    const notes = (document.querySelector('#q-notes')?.value || '').trim();
-    return `Hello Trinity Build Mart,%0A%0AI would like a quote for genuine branded materials:%0A• Name: ${encodeURIComponent(name || 'Customer')}%0A• Phone: ${encodeURIComponent(phone || 'N/A')}%0A• Location: ${encodeURIComponent(location)}%0A• Property Type: ${encodeURIComponent(projectType)}%0A• Products: ${encodeURIComponent(products)}%0A• Approx. Area: ${encodeURIComponent(area)}%0A• Notes: ${encodeURIComponent(notes || 'None')}`;
-  };
-
-  if (waSendBtn) {
-    waSendBtn.addEventListener('click', () => {
-      const url = `https://wa.me/917034911555?text=${buildQuoteMessage()}`;
-      window.open(url, '_blank', 'noopener');
+  const waBtn = document.getElementById('hub-wa-btn');
+  if (waBtn) {
+    waBtn.addEventListener('click', () => {
+      window.open('https://wa.me/917034911555?text=' + encodeURIComponent(buildHubMessage()), '_blank', 'noopener');
     });
   }
 
+  const quoteForm = document.getElementById('home-quote-form');
   if (quoteForm) {
     quoteForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const ref = 'TBM-' + Math.floor(100000 + Math.random() * 900000);
-      const box = document.querySelector('#quote-success-box');
-      if (box) {
-        const refEl = box.querySelector('#quote-ref-id');
-        const mailFallback = box.querySelector('#quote-email-fallback');
-        if (refEl) refEl.textContent = ref;
-        if (mailFallback) {
-          const subject = encodeURIComponent(`Quote Request [${ref}] — Trinity Build Mart`);
-          const body = buildQuoteMessage().replace(/%0A/g, '\n');
-          mailFallback.href = `mailto:sales@trinitybuildmart.com,trinitybuildmartsales@gmail.com?subject=${subject}&body=${encodeURIComponent(decodeURIComponent(body))}`;
-        }
-        box.style.display = 'block';
-        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      document.getElementById('hub-ref').textContent = ref;
+      document.getElementById('hub-mailto').href = 'mailto:sales@trinitybuildmart.com,trinitybuildmartsales@gmail.com?subject=' + encodeURIComponent('Estimate Request [' + ref + '] — Trinity Build Mart') + '&body=' + encodeURIComponent(buildHubMessage());
+      document.getElementById('hub-result').style.display = 'block';
     });
   }
 });

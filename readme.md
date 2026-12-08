@@ -1,15 +1,18 @@
 # Trinity Build Mart — Multi-Page & Multi-Subdomain Website
 
-Complete, SEO-optimized, animated multi-page website + 4 dedicated standalone subdomain portals for **Trinity Build Mart** (Palarivattom, Ernakulam, Kerala).
+Complete, SEO-optimized, animated multi-page website + 4 standalone subdomain portals for **Trinity Build Mart** (Palarivattom, Ernakulam, Kerala).
 
-## Quick Local Preview
+## Local Preview
 1. Unzip `trinity-build-mart-website.zip`.
-2. Open `main-site/index.html` directly in Chrome, Edge, or Safari to explore all 8 pages and animations.
+2. Open `main-site/index.html` directly in Chrome, Edge, or Safari.
 3. Open any subdomain folder under `subdomains/<subdomain>/index.html` to preview each standalone portal.
 
-## Included Structure
-- `main-site/` — Complete 8-page website (`index.html`, `vox-kerala.html`, `quick-step-laminate.html`, `decking.html`, `glass-solutions.html`, `why-branded.html`, `showroom.html`, `contact.html`) + `sitemap.xml`, `robots.txt`, `netlify.toml`.
-- `subdomains/vox.trinitybuildmart.com/` — Dedicated VOX Kerala portal.
-- `subdomains/quickstep.trinitybuildmart.com/` — Dedicated Quick-Step Laminate Flooring portal.
-- `subdomains/decking.trinitybuildmart.com/` — Dedicated Natural Wood & WPC Decking portal.
-- `subdomains/quote.trinitybuildmart.com/` — Dedicated Quote & B2B Inquiry portal.
+## Homepage Hero Film
+The homepage hero plays four 6.4-second, 60 fps loops, one per material tab: VOX SPC & ceilings, Quick-Step laminate, wood/WPC decking and Saint-Gobain glass. Each clip cross-fades into the next.
+- Files: `main-site/assets/media/hero/hero-<n>-<name>-{2160,1080}.{webm,mp4}` plus `hero-<n>-<name>-poster.jpg`.
+- Screens 1280px and wider get the 3840×2160 versions. Smaller screens get 1920×1080. Browsers that support it play the WebM (VP9) file, and the rest play the MP4 (H.264).
+- Only the first clip loads with the page. Each later clip starts buffering while the one before it plays.
+- The film follows the hero tabs. While the tab timer is paused because the pointer is over the hero, it keeps cycling on its own. While the pointer rests on a tab or the spec card, it loops that material.
+- Reduced-motion and Save-Data visitors see the posters instead of video. Playback pauses when the hero is scrolled out of view.
+- Footage is from Pexels (Pexels License, free for commercial use, no credit required). Clip 1 is by Alef Morais. Clips 2–4 are by "Abdullah | 4K".
+- To swap a clip, keep the same file names, or update both `index.html` and the poster path in `styles.css` (`.hero-fallback-bg`).
