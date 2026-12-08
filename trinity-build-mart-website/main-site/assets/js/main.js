@@ -22,7 +22,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggle = document.getElementById('menu-toggle');
   const navLinks = document.getElementById('nav-links');
   if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    menuToggle.setAttribute('aria-controls', 'nav-links');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    const setMenu = (open) => {
+      navLinks.classList.toggle('open', open);
+      if (navbar) navbar.classList.toggle('menu-open', open);
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuToggle.innerHTML = open ? '&#10005;' : '&#9776;';
+    };
+    setMenu(false);
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenu(!navLinks.classList.contains('open'));
+    });
+    navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('open') && navbar && !navbar.contains(e.target)) setMenu(false);
+    });
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const onWide = () => { if (wide.matches) setMenu(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
   }
 
   const solTrigger = document.getElementById('solutions-trigger');
@@ -49,16 +70,26 @@ document.addEventListener('DOMContentLoaded', () => {
     { brand: 'Precision Safety Glazing • Saint-Gobain', title: 'Glass Partitions, Cubicles & Railings', tags: ['Toughened Glass', 'Acoustic Control', 'SS 316 Hardware'], href: 'glass-solutions.html', img: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=80', desc: 'Toughened acoustic office partitions, frameless shower cubicles, and SS 316 marine-grade balcony & staircase hand railings.', matName: 'Saint-Gobain Glass' }
   ];
 
+  // Hover-to-pause only where there is a real mouse: on touch screens a tap would otherwise leave things paused
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const heroTabs = document.querySelectorAll('.hero-tab');
   if (heroTabs.length) {
     let currentSlide = 0;
     let heroTimer = null;
+    const switcher = document.querySelector('.hero-switcher');
+    // On phones the tabs are a swipeable row: bring the active one into view without moving the page
+    const revealTab = (tab) => {
+      if (!switcher || switcher.scrollWidth <= switcher.clientWidth + 1) return;
+      const left = tab.offsetLeft - switcher.offsetLeft - (switcher.clientWidth - tab.offsetWidth) / 2;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      switcher.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
+    };
     function setHeroSlide(idx) {
       currentSlide = (idx + HERO_META.length) % HERO_META.length;
       heroTabs.forEach((t, i) => {
         t.classList.remove('active');
         void t.offsetWidth;
-        if (i === currentSlide) t.classList.add('active');
+        if (i === currentSlide) { t.classList.add('active'); revealTab(t); }
       });
       const m = HERO_META[currentSlide];
       document.getElementById('spec-brand').textContent = m.brand;
@@ -71,10 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function startAuto() { clearInterval(heroTimer); heroTimer = setInterval(() => setHeroSlide(currentSlide + 1), 6000); }
     heroTabs.forEach((tab, idx) => {
       tab.addEventListener('click', () => { setHeroSlide(idx); startAuto(); });
-      tab.addEventListener('mouseenter', () => { setHeroSlide(idx); clearInterval(heroTimer); });
+      if (canHover) tab.addEventListener('mouseenter', () => { setHeroSlide(idx); clearInterval(heroTimer); });
     });
     const heroSection = document.getElementById('hero-section');
-    if (heroSection) {
+    if (heroSection && canHover) {
       heroSection.addEventListener('mouseenter', () => clearInterval(heroTimer));
       heroSection.addEventListener('mouseleave', startAuto);
     }
@@ -154,10 +185,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.addEventListener('hero:slide', (e) => show(e.detail));
-    document.querySelectorAll('.hero-switcher, .hero-spec-card').forEach((el) => {
-      el.addEventListener('mouseenter', () => { pinned = true; });
-      el.addEventListener('mouseleave', () => { pinned = false; });
-    });
+    if (canHover) {
+      document.querySelectorAll('.hero-switcher, .hero-spec-card').forEach((el) => {
+        el.addEventListener('mouseenter', () => { pinned = true; });
+        el.addEventListener('mouseleave', () => { pinned = false; });
+      });
+    }
     const syncPlayback = () => {
       const v = vids[active];
       if (inView && !document.hidden) play(v); else v.pause();
