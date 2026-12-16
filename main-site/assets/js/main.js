@@ -1,4 +1,4 @@
-/* Trinity BuildMart — Production Motion & Interactivity */
+/* Trinity Buildmart — Production Motion & Interactivity */
 document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   const isHomeHero = Boolean(document.getElementById('hero-section'));
@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loc = (document.getElementById('hub-loc')?.value || '').trim() || 'Kerala';
     const type = document.getElementById('hub-type')?.value || 'Home';
     const area = sqftInput ? (sqftInput.value + ' sq.ft.') : 'Not specified';
-    return 'Hello Trinity BuildMart,\n\nQuote Request:\n- Name: ' + name + '\n- Phone: ' + phone + '\n- Location: ' + loc + '\n- Project Type: ' + type + '\n- Materials: ' + mats + '\n- Approx. Area: ' + area;
+    return 'Hello Trinity Buildmart,\n\nQuote Request:\n- Name: ' + name + '\n- Phone: ' + phone + '\n- Location: ' + loc + '\n- Project Type: ' + type + '\n- Materials: ' + mats + '\n- Approx. Area: ' + area;
   }
 
   const waBtn = document.getElementById('hub-wa-btn');
@@ -400,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const ref = 'TBM-' + Math.floor(100000 + Math.random() * 900000);
       document.getElementById('hub-ref').textContent = ref;
-      document.getElementById('hub-mailto').href = 'mailto:sales@trinitybuildmart.com,trinitybuildmartsales@gmail.com?subject=' + encodeURIComponent('Estimate Request [' + ref + '] — Trinity BuildMart') + '&body=' + encodeURIComponent(buildHubMessage());
+      document.getElementById('hub-mailto').href = 'mailto:sales@trinitybuildmart.com,trinitybuildmartsales@gmail.com?subject=' + encodeURIComponent('Estimate Request [' + ref + '] — Trinity Buildmart') + '&body=' + encodeURIComponent(buildHubMessage());
       document.getElementById('hub-result').style.display = 'block';
     });
   }

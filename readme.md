@@ -1,11 +1,10 @@
-# Trinity BuildMart — Multi-Page & Multi-Subdomain Website
+# Trinity Buildmart — Website
 
-Complete, SEO-optimized, animated multi-page website + 4 standalone subdomain portals for **Trinity BuildMart** (Palarivattom, Ernakulam, Kerala).
+Complete, SEO-optimized, animated multi-page website for **Trinity Buildmart** (Palarivattom, Ernakulam, Kerala).
 
 ## Local Preview
 1. Unzip `trinity-build-mart-website.zip`.
 2. Open `main-site/index.html` directly in Chrome, Edge, or Safari.
-3. Open any subdomain folder under `subdomains/<subdomain>/index.html` to preview each standalone portal.
 
 ## Homepage Hero Film
 The homepage hero plays four 6.4-second, 60 fps loops, one per material in the hero card: VOX SPC & ceilings, Quick-Step laminate, wood/WPC decking and Saint-Gobain glass. Each clip cross-fades into the next.

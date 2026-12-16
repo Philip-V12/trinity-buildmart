@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Trinity BuildMart — Senior Architectural Design & Motion System
+   Trinity Buildmart — Senior Architectural Design & Motion System
    Palette: Warm Alabaster (#F7F3EC), Charcoal Espresso (#2A1E17),
             Terracotta Clay (#C45B28), Deep Forest Moss (#2F3E28)
    ========================================================================== */
@@ -27,6 +27,8 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
+/* Cormorant Garamond draws an old-style 1 that looks like a Roman I: use full-height figures everywhere */
+html { font-variant-numeric: lining-nums; }
 body {
   font-family: var(--font-sans);
   background-color: var(--canvas);
@@ -416,7 +418,7 @@ button { font-family: var(--font-sans); }
 
 /* Footer */
 .footer { position: relative; background: var(--espresso); color: rgba(255, 255, 255, 0.78); padding: 5rem 0 2rem; overflow: hidden; }
-.footer-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1.25fr; gap: 2rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.footer-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.25fr; gap: 2rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
 .footer h4 { color: #FFFFFF; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1rem; }
 .footer ul { list-style: none; display: grid; gap: 0.55rem; font-size: 0.88rem; }
 .footer ul a:hover { color: #FFFFFF; }
@@ -502,7 +504,7 @@ html { scroll-padding-top: 88px; }
 
   /* Headings that wrap onto several lines read better a little tighter */
   .climate-card h3, .tl-box h4, .sub-card-body h3, .audience-inner h3, .material-body h3 { line-height: 1.2; }
-  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
   .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
 }
 
@@ -609,7 +611,7 @@ html { scroll-padding-top: 88px; }
   /* Footer: link lists side by side, larger tap areas */
   .footer { padding-top: 3.25rem; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; padding-bottom: 2rem; }
-  .footer-grid > :first-child, .footer-grid > :nth-child(4), .footer-grid > :nth-child(5) { grid-column: 1 / -1; }
+  .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
   .footer ul { gap: 0; }
   .footer ul a, .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer-watermark { font-size: 15vw; letter-spacing: 0.04em; }
