@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Trinity Build Mart — Senior Architectural Design & Motion System
+   Trinity BuildMart — Senior Architectural Design & Motion System
    Palette: Warm Alabaster (#F7F3EC), Charcoal Espresso (#2A1E17),
             Terracotta Clay (#C45B28), Deep Forest Moss (#2F3E28)
    ========================================================================== */
@@ -71,13 +71,13 @@ button { font-family: var(--font-sans); }
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .nav-brand { display: flex; align-items: center; gap: 0.7rem; }
-.nav-mark {
-  width: 36px; height: 36px; border-radius: 6px; background: var(--terracotta); color: #FFFFFF;
-  display: grid; place-items: center; font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem;
-}
+.nav-logo { height: 44px; width: auto; max-width: none; }
+.nav-logo-dark, .navbar.scrolled .nav-logo-light, .navbar.solid-mode .nav-logo-light, .navbar.menu-open .nav-logo-light { display: none; }
+.navbar.scrolled .nav-logo-dark, .navbar.solid-mode .nav-logo-dark, .navbar.menu-open .nav-logo-dark { display: block; }
 .nav-brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .nav-brand-name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; }
 .nav-brand-sub { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+.footer-brand { color: #FFFFFF; margin-bottom: 1rem; }
 
 .nav-links { display: flex; align-items: center; gap: 1.35rem; list-style: none; }
 .nav-links > li > a {
@@ -201,6 +201,12 @@ button { font-family: var(--font-sans); }
 .hero-tab .tab-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--terracotta); }
 .hero-tab.active .tab-progress { animation: heroProgress 6s linear forwards; }
 @keyframes heroProgress { from { width: 0%; } to { width: 100%; } }
+
+/* Official brand logo files. Quick-Step's own file has white lettering, so it needs a dark plate on light backgrounds. */
+.brand-logo { height: 34px; width: auto; max-width: none; flex: none; align-self: flex-start; border-radius: 4px; }
+.brand-quick-step { padding: 5px 9px; background: var(--espresso); }
+.marquee-item .brand-logo { align-self: center; }
+.marquee-item .brand-saint-gobain { mix-blend-mode: multiply; }
 
 /* Marquee */
 .marquee-strip { background: var(--canvas); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 1.35rem 0; overflow: hidden; }

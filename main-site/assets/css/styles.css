@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Trinity Build Mart — Senior Architectural Design & Motion System
+   Trinity BuildMart — Senior Architectural Design & Motion System
    Palette: Warm Alabaster (#F7F3EC), Charcoal Espresso (#2A1E17),
             Terracotta Clay (#C45B28), Deep Forest Moss (#2F3E28)
    ========================================================================== */
@@ -71,13 +71,13 @@ button { font-family: var(--font-sans); }
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .nav-brand { display: flex; align-items: center; gap: 0.7rem; }
-.nav-mark {
-  width: 36px; height: 36px; border-radius: 6px; background: var(--terracotta); color: #FFFFFF;
-  display: grid; place-items: center; font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem;
-}
+.nav-logo { height: 44px; width: auto; max-width: none; }
+.nav-logo-dark, .navbar.scrolled .nav-logo-light, .navbar.solid-mode .nav-logo-light, .navbar.menu-open .nav-logo-light { display: none; }
+.navbar.scrolled .nav-logo-dark, .navbar.solid-mode .nav-logo-dark, .navbar.menu-open .nav-logo-dark { display: block; }
 .nav-brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .nav-brand-name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; }
 .nav-brand-sub { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+.footer-brand { color: #FFFFFF; margin-bottom: 1rem; }
 
 .nav-links { display: flex; align-items: center; gap: 1.35rem; list-style: none; }
 .nav-links > li > a {
@@ -157,7 +157,7 @@ button { font-family: var(--font-sans); }
   opacity: 1; transform: scale(1); z-index: 3;
   transition: opacity 1s var(--ease-arch), transform 7s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
-/* Edge blend: lets the footage settle into the hero's espresso base behind the material tabs. */
+/* Edge blend: lets the footage settle into the hero's espresso base behind the spec card. */
 .hero-bg-layer::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; z-index: 2; pointer-events: none;
   background: linear-gradient(to bottom, rgba(42, 30, 23, 0) 0%, rgba(42, 30, 23, 0.7) 36%, rgba(42, 30, 23, 0.88) 100%);
@@ -217,7 +217,8 @@ button { font-family: var(--font-sans); }
 
 .hero-spec-card {
   background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 12px; padding: 1.65rem; color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 12px; padding: 1.65rem 2.2rem; color: #FFFFFF;
+  position: relative; display: flex; flex-direction: column;
 }
 .hero-spec-brand { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C6AE; font-weight: 600; margin-bottom: 0.4rem; }
 .hero-spec-title { font-family: var(--font-serif); font-size: 1.65rem; line-height: 1.15; margin-bottom: 0.85rem; }
@@ -227,17 +228,29 @@ button { font-family: var(--font-sans); }
   background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-.hero-switcher { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
-.hero-tab {
-  position: relative; text-align: left; padding: 0.95rem 1.15rem; border-radius: 10px;
-  background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.76); font-size: 0.86rem; font-weight: 600; cursor: pointer; overflow: hidden;
-  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+/* Official brand logo above the spec title. "on-plate" is for a logo file with a white background. */
+.hero-spec-logo { height: 44px; display: flex; align-items: center; margin-bottom: 0.9rem; }
+.hero-spec-logo img { height: 44px; width: auto; max-width: none; border-radius: 4px; }
+.hero-spec-logo img.on-plate { background: #FFFFFF; padding: 4px 9px; }
+.hero-spec-logo:empty { display: none; }
+.hero-spec-nav { margin-top: auto; }
+.hero-spec-nav .btn-glass { width: 100%; justify-content: center; padding: 0.7rem; }
+/* Arrows sit on the left and right edges of the card, halfway down */
+.hero-spec-arrow {
+  position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center;
+  border: none; border-radius: 50%; cursor: pointer; color: var(--espresso); background: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(30, 21, 16, 0.35); transition: background 0.25s ease, color 0.25s ease;
 }
-.hero-tab:hover, .hero-tab.active { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
-.hero-tab .tab-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--terracotta); }
-.hero-tab.active .tab-progress { animation: heroProgress 6s linear forwards; }
-@keyframes heroProgress { from { width: 0%; } to { width: 100%; } }
+#spec-prev { left: -22px; }
+#spec-next { right: -22px; }
+.hero-spec-arrow:hover { background: var(--terracotta); color: #FFFFFF; }
+.hero-spec-arrow:focus-visible, #spec-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+/* Official brand logo files. Quick-Step's own file has white lettering, so it needs a dark plate on light backgrounds. */
+.brand-logo { height: 34px; width: auto; max-width: none; flex: none; align-self: flex-start; border-radius: 4px; }
+.brand-quick-step { padding: 5px 9px; background: var(--espresso); }
+.marquee-item .brand-logo { align-self: center; }
+.marquee-item .brand-saint-gobain { mix-blend-mode: multiply; }
 
 /* Marquee */
 .marquee-strip { background: var(--canvas); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 1.35rem 0; overflow: hidden; }
@@ -419,7 +432,7 @@ button { font-family: var(--font-sans); }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 820px) {
-  .hero-switcher, .timeline-cols, .hub-form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .timeline-cols, .hub-form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .quote-hub { padding: 2rem 1.35rem; }
 }
 
@@ -502,16 +515,8 @@ html { scroll-padding-top: 88px; }
 @media (min-width: 640px) and (max-width: 1024px) {
   .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 1.75rem; }
   .hero-title { font-size: clamp(2.4rem, 5.6vw, 3.6rem); }
-  .hero-spec-card { padding: 1.3rem; }
+  .hero-spec-card { padding: 1.3rem 1.8rem; }
   .hero-spec-title { font-size: 1.4rem; }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hero-switcher { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
-  .hero-tab { padding: 0.85rem 0.9rem; min-height: 48px; }
-}
-@media (min-width: 601px) and (max-width: 767px) {
-  .hero-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
-  .hero-tab { min-height: 48px; }
 }
 @media (min-width: 601px) and (max-width: 820px) {
   .grid-3, .hub-form-grid, .timeline-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -525,11 +530,11 @@ html { scroll-padding-top: 88px; }
   .section-title { font-size: clamp(1.75rem, 7.4vw, 2.1rem); line-height: 1.12; }
   .section-sub { font-size: 0.95rem; }
 
-  .nav-mark { width: 34px; height: 34px; font-size: 1.1rem; }
+  .nav-logo { height: 40px; }
   .nav-brand-name { font-size: 1.18rem; }
   .nav-brand-sub { font-size: 0.75rem; letter-spacing: 0.06em; }
 
-  /* Hero: headline, intro and buttons in the first screen; materials as a swipeable row */
+  /* Hero: headline, intro and buttons in the first screen */
   .hero { padding: calc(5.75rem + env(safe-area-inset-top, 0px)) 0 1.5rem; }
   .hero-grid { gap: 1.25rem; margin-bottom: 1.25rem; }
   .hero-eyebrow { font-size: 0.75rem; line-height: 1.35; padding: 0.4rem 0.8rem; margin-bottom: 1rem; }
@@ -537,17 +542,13 @@ html { scroll-padding-top: 88px; }
   .hero-sub { font-size: 0.95rem; line-height: 1.55; margin-bottom: 1.35rem; }
   .hero-ctas { gap: 0.65rem; }
   .hero-ctas > a { flex: 1 1 150px; justify-content: center; min-height: 48px; padding: 0.8rem 1rem; }
-  .hero-spec-card { padding: 1.1rem 1.15rem; }
+  .hero-spec-card { padding: 1.1rem 2.7rem; }
+  #spec-prev { left: -10px; }
+  #spec-next { right: -10px; }
   .hero-spec-title { font-size: 1.35rem; margin-bottom: 0.65rem; }
   .hero-spec-brand, .hero-spec-tags span { font-size: 0.75rem; }
   .hero-spec-tags { margin-bottom: 0.9rem; }
   #spec-btn { min-height: 46px; }
-  .hero-switcher {
-    display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0;
-    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
-  }
-  .hero-switcher::-webkit-scrollbar { display: none; }
-  .hero-tab { flex: 0 0 min(64%, 230px); scroll-snap-align: start; min-height: 50px; padding: 0.85rem 1rem; }
 
   /* Material cards */
   .bento-grid { gap: 1.1rem; margin-top: 2rem; }
@@ -616,7 +617,7 @@ html { scroll-padding-top: 88px; }
 
 /* Smaller phones (iPhone SE and mini, compact Androids, fold cover screens) */
 @media (max-width: 379px) {
-  .nav-brand-sub { display: none; }
+  .navbar .nav-brand-sub { display: none; }
 }
 @media (max-width: 359px) {
   .hero-title { font-size: clamp(2rem, 11vw, 2.3rem); }
@@ -625,7 +626,6 @@ html { scroll-padding-top: 88px; }
 }
 @media (max-width: 300px) {
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-tab { flex-basis: 78%; }
 }
 
 /* Phones held sideways: short screens, so a shorter hero */
@@ -636,7 +636,7 @@ html { scroll-padding-top: 88px; }
   .hero-sub { font-size: 0.92rem; margin-bottom: 1.1rem; }
   .hero-grid { margin-bottom: 1rem; align-items: center; }
   /* espresso-tinted glass: the card sits high on short screens, where the film is brightest */
-  .hero-spec-card { padding: 1rem 1.1rem; background: rgba(42, 30, 23, 0.42); }
+  .hero-spec-card { padding: 1rem 1.8rem; background: rgba(42, 30, 23, 0.42); }
   .sub-hero { padding-top: calc(5.75rem + env(safe-area-inset-top, 0px)); }
 }
 

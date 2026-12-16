@@ -1,4 +1,4 @@
-/* Trinity Build Mart — Production Motion & Interactivity */
+/* Trinity BuildMart — Production Motion & Interactivity */
 document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   const isHomeHero = Boolean(document.getElementById('hero-section'));
@@ -63,58 +63,79 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Hero Material Switcher
+  // logo: the brand's official logo file; plate: true puts a white plate behind it
   const HERO_META = [
-    { brand: 'No. 1 Official VOX Reseller in Kerala', title: 'VOX SPC Flooring, Wall Panels & Ceilings', tags: ['100% Waterproof', 'Termite-Proof', 'European Polymer'], href: 'vox-kerala.html', img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80', desc: 'Genuine European VOX SPC rigid-core flooring, Linerio acoustic slats, Kerradeco walls, and Infratop soffits backed by official warranty.', matName: 'VOX SPC & Ceilings' },
-    { brand: 'Belgian Engineering • Quick-Step', title: 'Quick-Step Laminate Flooring', tags: ['HydroSeal', '10x Scratch Guard', 'Uniclic Lock'], href: 'quick-step-laminate.html', img: 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1000&q=80', desc: 'Capture Brushed Oak Natural (SIG4763) and Impressive Design Herringbone with watertight HydroSeal joints and 10x Scratch Guard.', matName: 'Quick-Step Laminate' },
-    { brand: 'Both Natural Wood & WPC Available', title: 'Natural Wood & WPC Decking', tags: ['Kiln-Dried Wood', 'Co-Extruded WPC', 'UV-Protected'], href: 'decking.html', img: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1000&q=80', desc: 'Seasoned Natural Wood Decking and co-extruded WPC Decking engineered for Kerala monsoons, pool decks, villas, and resorts.', matName: 'Natural Wood Decking' },
-    { brand: 'Precision Safety Glazing • Saint-Gobain', title: 'Glass Partitions, Cubicles & Railings', tags: ['Toughened Glass', 'Acoustic Control', 'SS 316 Hardware'], href: 'glass-solutions.html', img: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=80', desc: 'Toughened acoustic office partitions, frameless shower cubicles, and SS 316 marine-grade balcony & staircase hand railings.', matName: 'Saint-Gobain Glass' }
+    { name: 'VOX', logo: 'assets/img/brands/vox.svg', brand: 'No. 1 Official VOX Reseller in Kerala', title: 'VOX SPC Flooring, Wall Panels & Ceilings', tags: ['100% Waterproof', 'Termite-Proof', 'European Polymer'], href: 'vox-kerala.html', img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80', desc: 'Genuine European VOX SPC rigid-core flooring, Linerio acoustic slats, Kerradeco walls, and Infratop soffits backed by official warranty.', matName: 'VOX SPC & Ceilings' },
+    { name: 'Quick-Step', logo: 'assets/img/brands/quick-step.svg', brand: 'Belgian Engineering • Quick-Step', title: 'Quick-Step Laminate Flooring', tags: ['HydroSeal', '10x Scratch Guard', 'Uniclic Lock'], href: 'quick-step-laminate.html', img: 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1000&q=80', desc: 'Capture Brushed Oak Natural (SIG4763) and Impressive Design Herringbone with watertight HydroSeal joints and 10x Scratch Guard.', matName: 'Quick-Step Laminate' },
+    { name: '', logo: '', brand: 'Both Natural Wood & WPC Available', title: 'Natural Wood & WPC Decking', tags: ['Kiln-Dried Wood', 'Co-Extruded WPC', 'UV-Protected'], href: 'decking.html', img: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1000&q=80', desc: 'Seasoned Natural Wood Decking and co-extruded WPC Decking engineered for Kerala monsoons, pool decks, villas, and resorts.', matName: 'Natural Wood Decking' },
+    { name: 'Saint-Gobain', logo: 'assets/img/brands/saint-gobain.webp', plate: true, brand: 'Precision Safety Glazing • Saint-Gobain', title: 'Glass Partitions, Cubicles & Railings', tags: ['Toughened Glass', 'Acoustic Control', 'SS 316 Hardware'], href: 'glass-solutions.html', img: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=80', desc: 'Toughened acoustic office partitions, frameless shower cubicles, and SS 316 marine-grade balcony & staircase hand railings.', matName: 'Saint-Gobain Glass' }
   ];
 
   // Hover-to-pause only where there is a real mouse: on touch screens a tap would otherwise leave things paused
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const heroTabs = document.querySelectorAll('.hero-tab');
-  if (heroTabs.length) {
+  const specCard = document.querySelector('.hero-spec-card');
+  if (specCard) {
     let currentSlide = 0;
     let heroTimer = null;
-    const switcher = document.querySelector('.hero-switcher');
-    // On phones the tabs are a swipeable row: bring the active one into view without moving the page
-    const revealTab = (tab) => {
-      if (!switcher || switcher.scrollWidth <= switcher.clientWidth + 1) return;
-      const left = tab.offsetLeft - switcher.offsetLeft - (switcher.clientWidth - tab.offsetWidth) / 2;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      switcher.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
-    };
-    function setHeroSlide(idx) {
-      currentSlide = (idx + HERO_META.length) % HERO_META.length;
-      heroTabs.forEach((t, i) => {
-        t.classList.remove('active');
-        void t.offsetWidth;
-        if (i === currentSlide) { t.classList.add('active'); revealTab(t); }
-      });
-      const m = HERO_META[currentSlide];
+    let hovering = false;
+    HERO_META.forEach((m) => { if (m.logo) new Image().src = m.logo; }); // ready before the first change
+    const logoEl = document.getElementById('spec-logo');
+    const fillCard = (m) => {
+      logoEl.textContent = '';
+      if (m.logo) {
+        const el = document.createElement('img');
+        el.src = m.logo;
+        el.alt = m.name;
+        if (m.plate) el.className = 'on-plate';
+        logoEl.appendChild(el);
+      }
       document.getElementById('spec-brand').textContent = m.brand;
       document.getElementById('spec-title').textContent = m.title;
       document.getElementById('spec-tags').innerHTML = m.tags.map((t) => '<span>' + t + '</span>').join('');
-      const btn = document.getElementById('spec-btn');
-      if (btn) btn.setAttribute('href', m.href);
+      document.getElementById('spec-btn').setAttribute('href', m.href);
+    };
+    // Every slide gets the height of the tallest one, so the arrows stay put while people click through
+    const levelCard = () => {
+      specCard.style.minHeight = '';
+      let tallest = 0;
+      HERO_META.forEach((m) => { fillCard(m); tallest = Math.max(tallest, specCard.offsetHeight); });
+      fillCard(HERO_META[currentSlide]);
+      specCard.style.minHeight = tallest + 'px';
+    };
+    function setHeroSlide(idx) {
+      currentSlide = (idx + HERO_META.length) % HERO_META.length;
+      fillCard(HERO_META[currentSlide]);
       document.dispatchEvent(new CustomEvent('hero:slide', { detail: currentSlide }));
     }
-    function startAuto() { clearInterval(heroTimer); heroTimer = setInterval(() => setHeroSlide(currentSlide + 1), 6000); }
-    heroTabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => { setHeroSlide(idx); startAuto(); });
-      if (canHover) tab.addEventListener('mouseenter', () => { setHeroSlide(idx); clearInterval(heroTimer); });
-    });
+    function startAuto() {
+      clearInterval(heroTimer);
+      if (!hovering) heroTimer = setInterval(() => setHeroSlide(currentSlide + 1), 6000);
+    }
+    const step = (by) => {
+      specCard.setAttribute('aria-live', 'polite'); // announce changes people ask for, not the automatic ones
+      setHeroSlide(currentSlide + by);
+      startAuto();
+      setTimeout(() => specCard.removeAttribute('aria-live'), 1000);
+    };
+    document.getElementById('spec-prev').addEventListener('click', () => step(-1));
+    document.getElementById('spec-next').addEventListener('click', () => step(1));
     const heroSection = document.getElementById('hero-section');
     if (heroSection && canHover) {
-      heroSection.addEventListener('mouseenter', () => clearInterval(heroTimer));
-      heroSection.addEventListener('mouseleave', startAuto);
+      heroSection.addEventListener('mouseenter', () => { hovering = true; clearInterval(heroTimer); });
+      heroSection.addEventListener('mouseleave', () => { hovering = false; startAuto(); });
     }
+    let cardWidth = specCard.offsetWidth;
+    levelCard();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(levelCard);
+    window.addEventListener('resize', () => {
+      if (specCard.offsetWidth !== cardWidth) { cardWidth = specCard.offsetWidth; levelCard(); }
+    });
     startAuto();
   }
 
   // Hero Film — one muted loop per material, played in sequence with crossfades.
-  // Follows the material tabs when they change; keeps cycling on its own while the tab timer is paused,
-  // except while the pointer rests on the tabs or spec card (then it loops the material being read).
+  // Follows the spec card when it changes; keeps cycling on its own while the card timer is paused,
+  // except while the pointer rests on the spec card (then it loops the material being read).
   const heroStack = document.getElementById('hero-video-stack');
   if (heroStack) {
     const vids = Array.from(heroStack.querySelectorAll('video.hero-video'));
@@ -186,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('hero:slide', (e) => show(e.detail));
     if (canHover) {
-      document.querySelectorAll('.hero-switcher, .hero-spec-card').forEach((el) => {
+      document.querySelectorAll('.hero-spec-card').forEach((el) => {
         el.addEventListener('mouseenter', () => { pinned = true; });
         el.addEventListener('mouseleave', () => { pinned = false; });
       });
@@ -363,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loc = (document.getElementById('hub-loc')?.value || '').trim() || 'Kerala';
     const type = document.getElementById('hub-type')?.value || 'Home';
     const area = sqftInput ? (sqftInput.value + ' sq.ft.') : 'Not specified';
-    return 'Hello Trinity Build Mart,\n\nQuote Request:\n- Name: ' + name + '\n- Phone: ' + phone + '\n- Location: ' + loc + '\n- Project Type: ' + type + '\n- Materials: ' + mats + '\n- Approx. Area: ' + area;
+    return 'Hello Trinity BuildMart,\n\nQuote Request:\n- Name: ' + name + '\n- Phone: ' + phone + '\n- Location: ' + loc + '\n- Project Type: ' + type + '\n- Materials: ' + mats + '\n- Approx. Area: ' + area;
   }
 
   const waBtn = document.getElementById('hub-wa-btn');
@@ -379,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const ref = 'TBM-' + Math.floor(100000 + Math.random() * 900000);
       document.getElementById('hub-ref').textContent = ref;
-      document.getElementById('hub-mailto').href = 'mailto:sales@trinitybuildmart.com,trinitybuildmartsales@gmail.com?subject=' + encodeURIComponent('Estimate Request [' + ref + '] — Trinity Build Mart') + '&body=' + encodeURIComponent(buildHubMessage());
+      document.getElementById('hub-mailto').href = 'mailto:sales@trinitybuildmart.com,trinitybuildmartsales@gmail.com?subject=' + encodeURIComponent('Estimate Request [' + ref + '] — Trinity BuildMart') + '&body=' + encodeURIComponent(buildHubMessage());
       document.getElementById('hub-result').style.display = 'block';
     });
   }
