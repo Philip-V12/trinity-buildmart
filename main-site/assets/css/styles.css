@@ -672,3 +672,18 @@ html { scroll-padding-top: 88px; }
   .nav-brand-sub, .hero-spec-brand, .hero-spec-tags span, .spec-pills span, .tl-tag { font-size: 0.75rem; }
   #drawer-brand { font-size: 0.75rem !important; }
 }
+
+/* Answer copy, comparison tables and FAQs on inner pages */
+.answer-section { padding-top: 0; }
+.answer-wrap { max-width: 920px; }
+.answer-text { color: var(--muted); max-width: 68ch; margin-bottom: 1rem; }
+.faq-title { margin-top: 3.5rem; }
+.compare-scroll { overflow-x: auto; margin-top: 2rem; background: var(--surface-white); border: 1px solid var(--hairline); border-radius: 10px; }
+.compare-table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+.compare-table caption { text-align: left; padding: 1.1rem 1.25rem; font-weight: 700; }
+.compare-table th, .compare-table td { padding: 0.85rem 1.25rem; border-top: 1px solid var(--hairline); vertical-align: top; }
+.compare-table td { color: var(--muted); }
+@media (max-width: 640px) {
+  .compare-table { min-width: 0; font-size: 0.82rem; }
+  .compare-table th, .compare-table td, .compare-table caption { padding: 0.7rem 0.65rem; }
+}
